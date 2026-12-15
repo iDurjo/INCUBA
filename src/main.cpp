@@ -31,7 +31,7 @@ constexpr int ADC_MAXIMO = 4095;
 
 constexpr unsigned long INTERVALO_LECTURA = 2000;
 constexpr unsigned long INTERVALO_TRANSICION = 10;
-constexpr uint32_t DURACION_INCUBACION_MINUTOS = 5;
+constexpr uint32_t DURACION_INCUBACION_MINUTOS = 3;
 constexpr uint64_t DURACION_INCUBACION_MS =
   DURACION_INCUBACION_MINUTOS * 60ULL * 1000ULL;
 
@@ -236,7 +236,7 @@ class CallbacksServidorBLE : public BLEServerCallbacks {
 };
 
 bool identidadValida(const String &identidad) {
-  if (identidad.length() != 32)
+  if (identidad.length() != 12)
     return false;
 
   for (uint8_t i = 0; i < identidad.length(); i++) {
