@@ -619,9 +619,9 @@
     function getClientId() {
       try {
         const saved = localStorage.getItem(CLIENT_ID_STORAGE_KEY);
-        if (saved && /^[0-9A-F]{32}$/.test(saved)) return saved;
+        if (saved && /^[0-9A-F]{12}$/.test(saved)) return saved;
 
-        const bytes = crypto.getRandomValues(new Uint8Array(16));
+        const bytes = crypto.getRandomValues(new Uint8Array(6));
         const clientId = Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("").toUpperCase();
         localStorage.setItem(CLIENT_ID_STORAGE_KEY, clientId);
         return clientId;

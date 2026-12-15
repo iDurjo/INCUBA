@@ -12,9 +12,10 @@ tipo UART:
 | Enviar datos (notificaciones) | `6E400003-B5A3-F393-E0A9-E50E24DCCA9E` |
 
 La aplicación web envía `INICIA:<identidad>` y `ESTADO:<identidad>`, donde la
-identidad persistente de 32 caracteres hexadecimales distingue el navegador de
-cada móvil. También se admiten `STOP` y `ESTADO` sin identidad; las consultas
-sin la identidad correcta nunca reciben los datos de una criatura eclosionada.
+identidad persistente de 12 caracteres hexadecimales distingue el navegador de
+cada móvil y mantiene cada escritura BLE dentro del límite habitual de 20
+bytes. También se admiten `STOP` y `ESTADO` sin identidad; las consultas sin
+la identidad correcta nunca reciben los datos de una criatura eclosionada.
 No se requiere salto de línea. La ESP32 admite un cliente conectado a la vez.
 La identidad que inicia el ciclo es la única que recibe la criatura, incluso
 si se desconecta y vuelve a conectarse. Un ciclo nuevo asigna la criatura a su
