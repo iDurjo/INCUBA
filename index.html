@@ -284,6 +284,7 @@
     .creature-card p { margin: 5px 0 0; color: var(--muted); font-size: 11px; line-height: 1.45; }
     .creature-status { margin-top: 11px !important; color: var(--green) !important; font-size: 10px !important; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
     .locked .creature-status { color: #7e877e !important; }
+    .creature-actions { display: flex; justify-content: flex-end; margin-top: 10px; }
 
     .log-list { display: grid; gap: 12px; }
     .log-card { padding: 17px 19px; }
@@ -459,7 +460,7 @@
         <div class="section-heading">
           <div>
             <h2 id="collectionHeading">Colección</h2>
-            <p>Las criaturas que has descubierto y las que aún esperan su turno.</p>
+            <p>Libera una criatura para retirarla de tu colección; su nacimiento seguirá en el registro.</p>
           </div>
           <div class="collection-summary"><strong id="collectionCount">0</strong><span>/ 27 descubiertas</span></div>
         </div>
@@ -487,6 +488,7 @@
     const RX_UUID = "6e400002-b5a3-f393-e0a9-e50e24dcca9e";
     const TX_UUID = "6e400003-b5a3-f393-e0a9-e50e24dcca9e";
     const STORAGE_KEY = "incubador-huevo-v1";
+    const CLIENT_ID_STORAGE_KEY = "incubador-huevo-client-v1";
     const decoder = new TextDecoder();
     const encoder = new TextEncoder();
 
@@ -573,6 +575,7 @@
     let txCharacteristic = null;
     let rxCharacteristic = null;
     let active = false;
+    let startPending = false;
     let remainingSeconds = null;
     let durationSeconds = null;
     let latestHatchData = {};
@@ -613,6 +616,20 @@
       }
     }
 
+    function getClientId() {
+      try {
+        const saved = localStorage.getItem(CLIENT_ID_STORAGE_KEY);
+        if (saved && /^[0-9A-F]{32}$/.test(saved)) return saved;
+
+        const bytes = crypto.getRandomValues(new Uint8Array(16));
+        const clientId = Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("").toUpperCase();
+        localStorage.setItem(CLIENT_ID_STORAGE_KEY, clientId);
+        return clientId;
+      } catch (error) {
+        throw new Error("No se pudo guardar la identidad de este dispositivo: " + error.message);
+      }
+    }
+
     function setNotice(message, isError) {
       elements.notice.textContent = message;
       elements.notice.classList.toggle("error", Boolean(isError));
@@ -644,6 +661,12 @@
         elements.eggCaption.textContent = "No se pudo determinar el ambiente";
         active = false;
         setNotice("La ESP32 no registró ninguna lectura válida. Inicia un nuevo ciclo para intentarlo otra vez.", true);
+      } else if (state === "RECLAMADO") {
+        elements.eggCaption.textContent = "Criatura asignada a otro dispositivo";
+        active = false;
+        remainingSeconds = 0;
+        renderCountdown();
+        setNotice("Esta eclosión ya está asignada al dispositivo que inició la incubación.");
       } else {
         elements.eggCaption.textContent = "El huevo espera el inicio";
         active = false;
@@ -728,6 +751,18 @@
 
       switch (key) {
         case "ESTADO":
+          if (value.toUpperCase() === "ACTIVO" && startPending) {
+            latestHatchData = {};
+            lastHatch = null;
+            renderDiscovery();
+            elements.samples.textContent = "0 lecturas válidas";
+            elements.dominantTemperature.textContent = "—";
+            elements.dominantHumidity.textContent = "—";
+            elements.dominantLight.textContent = "—";
+            startPending = false;
+          } else if (value.toUpperCase() === "RECLAMADO") {
+            startPending = false;
+          }
           updateIncubationState(value.toUpperCase());
           break;
         case "DURATION":
@@ -800,9 +835,11 @@
           latestHatchData.counts[key] = value;
           break;
         case "ECLOSION":
+          startPending = false;
           displayHatch(Number(value), { ...latestHatchData });
           break;
         case "ERROR":
+          startPending = false;
           setNotice(value === "DHT11" ? "No se pudo leer el sensor DHT11; esa muestra no se acumuló." : `Error de incubación: ${value}.`, true);
           break;
         default:
@@ -812,7 +849,10 @@
 
     async function sendCommand(command) {
       if (!rxCharacteristic) throw new Error("No está conectada la característica de comandos.");
-      const value = encoder.encode(command);
+      const payload = command === "INICIA" || command === "ESTADO"
+        ? `${command}:${getClientId()}`
+        : command;
+      const value = encoder.encode(payload);
       if (typeof rxCharacteristic.writeValueWithResponse === "function") {
         await rxCharacteristic.writeValueWithResponse(value);
       } else {
@@ -859,22 +899,17 @@
     }
 
     async function runCommand(command) {
+      if (command === "INICIA") startPending = true;
       try {
         await sendCommand(command);
         if (command === "INICIA") {
-          latestHatchData = {};
-          lastHatch = null;
-          renderDiscovery();
-          elements.samples.textContent = "0 lecturas válidas";
-          elements.dominantTemperature.textContent = "—";
-          elements.dominantHumidity.textContent = "—";
-          elements.dominantLight.textContent = "—";
           setNotice("Orden de inicio enviada.");
         } else if (command === "STOP") {
           latestHatchData = {};
           setNotice("Orden de STOP enviada; el ciclo y sus acumulados se reiniciarán.");
         }
       } catch (error) {
+        if (command === "INICIA") startPending = false;
         setNotice("No se pudo enviar el comando: " + error.message, true);
       }
     }
@@ -936,8 +971,36 @@
         status.className = "creature-status";
         status.textContent = discovered ? "Descubierta" : "Aún por descubrir";
         card.append(title, conditions, status);
+        if (discovered) {
+          const actions = document.createElement("div");
+          actions.className = "creature-actions";
+          const release = document.createElement("button");
+          release.className = "button secondary small";
+          release.type = "button";
+          release.textContent = "Liberar";
+          release.setAttribute("aria-label", `Liberar ${creature.name}`);
+          release.addEventListener("click", () => releaseCreature(creature.id));
+          actions.append(release);
+          card.append(actions);
+        }
         elements.creatureGrid.append(card);
       }
+    }
+
+    function releaseCreature(creatureId) {
+      const creature = creatures[creatureId - 1];
+      if (!creature || !store.discovered.includes(creatureId)) return;
+      if (!window.confirm(`¿Liberar a ${creature.name} y retirarla de tu colección? El registro del nacimiento se conservará.`)) return;
+
+      const previous = store.discovered;
+      store.discovered = store.discovered.filter(id => id !== creatureId);
+      if (!saveStore()) {
+        store.discovered = previous;
+        return;
+      }
+
+      renderCollection();
+      setNotice(`${creature.name} ha sido liberada. Su nacimiento se conserva en el registro.`);
     }
 
     function renderLogs() {
