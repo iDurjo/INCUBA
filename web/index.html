@@ -3,22 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f3eb">
-  <title>Huevo — incubador ambiental</title>
+  <meta name="theme-color" content="#070a12">
+  <title>Huevo — archivo experimental</title>
   <style>
     :root {
-      color-scheme: light;
-      --ink: #25342d;
-      --muted: #6d7b72;
-      --paper: #f5f3eb;
-      --card: #fffefa;
-      --green: #346b4d;
-      --green-dark: #244b36;
-      --green-soft: #e8f0e7;
-      --gold: #e5ae55;
-      --line: #e5e6dc;
-      --danger: #a4483e;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color-scheme: dark;
+      --ink: #eef4f1;
+      --muted: #9baab0;
+      --paper: #070a12;
+      --card: rgba(10, 17, 29, .88);
+      --cyan: #75dff2;
+      --cyan-dark: #1b6f82;
+      --cyan-soft: rgba(93, 205, 229, .12);
+      --violet: #9d88ff;
+      --gold: #c7b6ff;
+      --line: rgba(167, 212, 222, .16);
+      --danger: #ff9e9e;
+      font-family: "Segoe UI", Inter, ui-sans-serif, system-ui, sans-serif;
     }
 
     * { box-sizing: border-box; }
@@ -27,7 +28,9 @@
       margin: 0;
       min-width: 320px;
       background:
-        radial-gradient(ellipse at 86% 4%, #e8edd9 0, transparent 31rem),
+        radial-gradient(circle at 78% 12%, rgba(89, 80, 170, .16), transparent 22rem),
+        radial-gradient(circle at 12% 75%, rgba(42, 142, 170, .10), transparent 28rem),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0, rgba(255,255,255,.012) 1px, transparent 1px, transparent 4px),
         var(--paper);
       color: var(--ink);
     }
@@ -60,8 +63,10 @@
       height: 48px;
       place-items: center;
       border-radius: 16px;
-      background: #e5eddf;
-      font-size: 27px;
+      border: 1px solid rgba(143, 229, 246, .24);
+      background: radial-gradient(circle, rgba(117,223,242,.24), rgba(117,223,242,.04));
+      box-shadow: 0 0 28px rgba(117,223,242,.12);
+      font-size: 25px;
     }
 
     .brand h1 { margin: 0; font-size: 20px; letter-spacing: -.04em; }
@@ -75,7 +80,7 @@
       gap: 7px;
       border-radius: 999px;
       padding: 8px 12px;
-      background: #ebece5;
+      background: rgba(255,255,255,.06);
       color: var(--muted);
       font-size: 12px;
       font-weight: 700;
@@ -91,8 +96,8 @@
     }
 
     .connection-state.connected {
-      background: var(--green-soft);
-      color: var(--green-dark);
+      background: var(--cyan-soft);
+      color: var(--cyan);
     }
 
     .connection-state.connected::before { background: #4a9665; }
@@ -106,21 +111,21 @@
       border: 0;
       border-radius: 13px;
       padding: 0 17px;
-      background: var(--green);
-      color: white;
+      background: var(--cyan);
+      color: #071018;
       cursor: pointer;
       font-weight: 750;
       transition: transform .15s ease, background .15s ease, opacity .15s ease;
     }
 
-    .button:hover:not(:disabled) { transform: translateY(-1px); background: var(--green-dark); }
-    .button:focus-visible, .tab:focus-visible { outline: 3px solid #e5ae55; outline-offset: 3px; }
+    .button:hover:not(:disabled) { transform: translateY(-1px); background: #a9effa; }
+    .button:focus-visible, .tab:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
     .button:disabled { cursor: not-allowed; opacity: .46; }
 
-    .button.secondary { background: #e8eee6; color: var(--green-dark); }
-    .button.secondary:hover:not(:disabled) { background: #dce8da; }
-    .button.danger { background: #f4e9e5; color: var(--danger); }
-    .button.danger:hover:not(:disabled) { background: #f0d9d3; }
+    .button.secondary { background: rgba(117,223,242,.10); color: var(--cyan); }
+    .button.secondary:hover:not(:disabled) { background: rgba(117,223,242,.18); }
+    .button.danger { background: rgba(255,158,158,.10); color: var(--danger); }
+    .button.danger:hover:not(:disabled) { background: rgba(255,158,158,.18); }
     .button.small { min-height: 40px; padding: 0 14px; font-size: 13px; }
 
     .tabs {
@@ -129,9 +134,9 @@
       overflow-x: auto;
       margin: 0 0 19px;
       padding: 5px;
-      border: 1px solid #e7e7dc;
+      border: 1px solid var(--line);
       border-radius: 16px;
-      background: rgba(255, 254, 250, .72);
+      background: rgba(9, 14, 24, .82);
     }
 
     .tab {
@@ -147,7 +152,7 @@
       font-weight: 750;
     }
 
-    .tab.active { background: var(--green); color: white; }
+    .tab.active { background: var(--cyan); color: #071018; box-shadow: 0 0 22px rgba(117,223,242,.12); }
     .panel[hidden] { display: none; }
 
     .hero {
@@ -160,8 +165,12 @@
       margin-bottom: 18px;
       padding: clamp(24px, 5vw, 48px);
       border-radius: 26px;
-      background: var(--green-dark);
-      color: white;
+      border: 1px solid rgba(148, 213, 229, .18);
+      background:
+        linear-gradient(135deg, rgba(21, 38, 56, .98), rgba(8, 12, 24, .98)),
+        repeating-linear-gradient(90deg, transparent 0 48px, rgba(255,255,255,.025) 49px 50px);
+      color: var(--ink);
+      box-shadow: 0 18px 70px rgba(0,0,0,.32);
     }
 
     .hero::after {
@@ -170,7 +179,7 @@
       bottom: -132px;
       width: 360px;
       height: 360px;
-      border: 1px solid rgba(255, 255, 255, .13);
+      border: 1px solid rgba(117, 223, 242, .13);
       border-radius: 50%;
       box-shadow: 0 0 0 38px rgba(255,255,255,.035), 0 0 0 78px rgba(255,255,255,.025);
       content: "";
@@ -178,13 +187,13 @@
     }
 
     .hero-copy, .egg-art { position: relative; z-index: 1; }
-    .eyebrow { margin: 0 0 10px; color: #cad9c9; font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow { margin: 0 0 10px; color: var(--cyan); font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
     .hero h2 { max-width: 490px; margin: 0; font-size: clamp(28px, 4vw, 42px); letter-spacing: -.055em; line-height: 1.06; }
-    .hero-description { max-width: 430px; margin: 13px 0 23px; color: #d2dfd3; font-size: 14px; line-height: 1.6; }
+    .hero-description { max-width: 430px; margin: 13px 0 23px; color: #bdcbd1; font-size: 14px; line-height: 1.6; }
     .button-row { flex-wrap: wrap; gap: 9px; }
-    .hero .button { background: #f4c66e; color: #293d30; }
-    .hero .button:hover:not(:disabled) { background: #ffda8b; }
-    .hero .button.secondary { background: rgba(255,255,255,.12); color: white; }
+    .hero .button { background: var(--cyan); color: #071018; }
+    .hero .button:hover:not(:disabled) { background: #b2f2fb; }
+    .hero .button.secondary { background: rgba(117,223,242,.10); color: var(--cyan); }
     .hero .button.secondary:hover:not(:disabled) { background: rgba(255,255,255,.2); }
     .hero .button.danger { background: rgba(255,255,255,.12); color: #ffe2d7; }
 
@@ -200,17 +209,21 @@
       width: clamp(135px, 19vw, 184px);
       aspect-ratio: .79;
       place-items: center;
-      border: 1px solid rgba(255,255,255,.45);
+      border: 1px solid rgba(190, 239, 255, .48);
       border-radius: 52% 48% 49% 51% / 61% 60% 40% 39%;
-      background: linear-gradient(145deg, #fff4d8, #eac982);
-      box-shadow: inset -14px -10px 24px rgba(117, 81, 35, .12), 0 20px 55px rgba(0,0,0,.2);
-      color: #563e25;
+      background:
+        radial-gradient(circle at 42% 38%, rgba(255,255,255,.92), rgba(139, 221, 239, .72) 16%, rgba(58, 91, 120, .82) 48%, rgba(12, 20, 42, .96) 72%);
+      box-shadow:
+        inset -16px -12px 28px rgba(3, 7, 18, .52),
+        0 0 28px rgba(117,223,242,.34),
+        0 20px 55px rgba(0,0,0,.38);
+      color: #dffaff;
       font-size: clamp(49px, 8vw, 72px);
       transform: rotate(7deg);
     }
 
     .egg.active { animation: breathe 2.8s ease-in-out infinite; }
-    .egg.hatched { background: linear-gradient(145deg, #fff7dc, #e8d1a2); }
+    .egg.hatched { background: radial-gradient(circle at 42% 38%, #f5fff6, #75dff2 18%, #705cbb 58%, #15172e 78%); }
 
     @keyframes breathe {
       50% { transform: rotate(7deg) translateY(-5px) scale(1.025); }
@@ -226,8 +239,8 @@
     }
 
     .state-pill { background: rgba(255,255,255,.12); color: #f5f6ef; }
-    .state-pill.active { background: #d9e8d9; color: var(--green-dark); }
-    .state-pill.hatched { background: #f4c66e; color: #49391e; }
+    .state-pill.active { background: var(--cyan-soft); color: var(--cyan); }
+    .state-pill.hatched { background: rgba(157,136,255,.18); color: #d4cbff; }
 
     .countdown {
       margin: 16px 0 5px;
@@ -238,18 +251,18 @@
     }
 
     .progress-track { height: 7px; overflow: hidden; border-radius: 99px; background: rgba(255,255,255,.17); }
-    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: #f4c66e; transition: width .5s ease; }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--cyan), var(--violet)); transition: width .5s ease; }
     .progress-label { display: flex; justify-content: space-between; margin-top: 7px; color: #cad9c9; font-size: 11px; }
 
     .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .card { border: 1px solid var(--line); border-radius: 19px; background: var(--card); box-shadow: 0 5px 18px rgba(33,49,39,.035); }
+    .card { border: 1px solid var(--line); border-radius: 19px; background: var(--card); box-shadow: 0 12px 36px rgba(0,0,0,.16); backdrop-filter: blur(8px); }
     .metric { padding: 20px; }
     .metric-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .metric-label { color: var(--muted); font-size: 12px; font-weight: 700; }
-    .metric-icon { display: grid; width: 33px; height: 33px; place-items: center; border-radius: 11px; background: #f0f2e9; font-size: 17px; }
+    .metric-icon { display: grid; width: 33px; height: 33px; place-items: center; border-radius: 11px; border: 1px solid var(--line); background: rgba(117,223,242,.07); font-size: 17px; }
     .metric-value { margin: 14px 0 4px; font-size: 27px; font-weight: 800; letter-spacing: -.045em; }
     .metric-unit { color: var(--muted); font-size: 13px; font-weight: 600; }
-    .metric-level { margin: 8px 0 0; color: var(--green); font-size: 12px; font-weight: 750; }
+    .metric-level { margin: 8px 0 0; color: var(--cyan); font-size: 12px; font-weight: 750; }
 
     .below-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
     .subcard { padding: 20px; }
@@ -257,7 +270,7 @@
     .card-heading h3, .section-heading h2 { margin: 0; font-size: 16px; letter-spacing: -.03em; }
     .card-heading p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
     .dominant-list { display: grid; gap: 9px; }
-    .dominant-row { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 11px; background: #f5f6f0; font-size: 12px; }
+    .dominant-row { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 11px; background: rgba(255,255,255,.045); font-size: 12px; }
     .dominant-row span:first-child { color: var(--muted); }
     .dominant-row strong { text-align: right; }
     .notice { min-height: 18px; margin: 13px 2px 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
@@ -267,22 +280,22 @@
     .section-heading h2 { font-size: 24px; }
     .section-heading p { margin: 5px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
     .discovery-card { display: grid; grid-template-columns: 125px 1fr; align-items: center; gap: 20px; padding: clamp(22px, 5vw, 38px); }
-    .discovery-emoji { display: grid; width: 112px; height: 112px; place-items: center; border-radius: 28px; background: #eff2e7; font-size: 65px; }
+    .discovery-emoji { display: grid; width: 112px; height: 112px; place-items: center; border-radius: 28px; border: 1px solid var(--line); background: radial-gradient(circle, rgba(117,223,242,.16), rgba(157,136,255,.06)); box-shadow: 0 0 38px rgba(117,223,242,.09); font-size: 65px; }
     .discovery-card h2 { margin: 3px 0 8px; font-size: 31px; letter-spacing: -.05em; }
     .discovery-card p { margin: 7px 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
-    .discovery-date { color: var(--green) !important; font-weight: 700; }
+    .discovery-date { color: var(--cyan) !important; font-weight: 700; }
 
-    .collection-summary { display: inline-flex; align-items: baseline; gap: 6px; border-radius: 13px; padding: 9px 13px; background: var(--green-soft); color: var(--green-dark); font-size: 12px; font-weight: 750; }
+    .collection-summary { display: inline-flex; align-items: baseline; gap: 6px; border-radius: 13px; padding: 9px 13px; background: var(--cyan-soft); color: var(--cyan); font-size: 12px; font-weight: 750; }
     .collection-summary strong { font-size: 19px; }
     .creature-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     .creature-card { min-height: 144px; padding: 16px; }
-    .creature-card.locked { background: #f0f0eb; color: #7e877e; }
+    .creature-card.locked { background: rgba(255,255,255,.025); color: #7e8991; }
     .creature-title { gap: 9px; margin-bottom: 9px; }
     .creature-emoji { font-size: 24px; }
     .creature-card.locked .creature-emoji { filter: grayscale(1); opacity: .5; }
     .creature-card h3 { margin: 0; font-size: 13px; line-height: 1.3; }
     .creature-card p { margin: 5px 0 0; color: var(--muted); font-size: 11px; line-height: 1.45; }
-    .creature-status { margin-top: 11px !important; color: var(--green) !important; font-size: 10px !important; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+    .creature-status { margin-top: 11px !important; color: var(--cyan) !important; font-size: 10px !important; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
     .locked .creature-status { color: #7e877e !important; }
     .creature-actions { display: flex; justify-content: flex-end; margin-top: 10px; }
 
@@ -293,7 +306,7 @@
     .log-title h3 { margin: 0; font-size: 14px; }
     .log-title p { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
     .log-data { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
-    .tag { border-radius: 99px; padding: 6px 9px; background: #f1f3eb; color: #53665a; font-size: 11px; font-weight: 650; }
+    .tag { border-radius: 99px; padding: 6px 9px; background: rgba(117,223,242,.08); color: #b6ccd2; font-size: 11px; font-weight: 650; }
     .empty-state { padding: 36px 20px; color: var(--muted); text-align: center; }
     .empty-state .empty-emoji { margin-bottom: 7px; font-size: 34px; }
     .empty-state h3 { margin: 0 0 6px; color: var(--ink); font-size: 15px; }
@@ -346,8 +359,8 @@
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">🥚</div>
         <div>
-          <h1>Huevo</h1>
-          <p>Un pequeño mundo está creciendo</p>
+          <h1>HUEVO // LAB</h1>
+          <p>Sujeto experimental 001</p>
         </div>
       </div>
       <div class="connection">
@@ -367,9 +380,9 @@
       <section id="panel-incubacion" class="panel" aria-labelledby="incubacion-title">
         <div class="hero">
           <div class="hero-copy">
-            <p class="eyebrow">Tu incubador ambiental</p>
-            <h2 id="incubacion-title">Cada huevo guarda una sorpresa.</h2>
-            <p class="hero-description">El ambiente se acumula durante la incubación. Cuando el tiempo termine, los niveles dominantes decidirán quién nace.</p>
+            <p class="eyebrow">Unidad de incubación ambiental / 001</p>
+            <h2 id="incubacion-title">Nace una criatura. La prueba continúa.</h2>
+            <p class="hero-description">El espécimen registra temperatura, humedad y luz. Al finalizar el ciclo, sus tres condiciones dominantes determinarán la especie revelada.</p>
             <div class="button-row">
               <button id="startButton" class="button" type="button" disabled>▶&nbsp; Iniciar incubación</button>
               <button id="stopButton" class="button danger" type="button" disabled>■&nbsp; Stop y reiniciar</button>
@@ -494,32 +507,32 @@
 
     const creatures = [
       ["Noctámbulo", "🌜", "FRIO", "SECO", "OSCURIDAD"],
-      ["Escarchez", "❄️", "FRIO", "SECO", "NATURAL"],
-      ["Prismo", "💎", "FRIO", "SECO", "LUMINOSO"],
-      ["Brumos", "🌫️", "FRIO", "EQUILIBRADO", "OSCURIDAD"],
-      ["Mistrali", "🌬️", "FRIO", "EQUILIBRADO", "NATURAL"],
-      ["Glaciare", "🧊", "FRIO", "EQUILIBRADO", "LUMINOSO"],
-      ["Abisalum", "🦑", "FRIO", "HUMEDO", "OSCURIDAD"],
-      ["Snower", "🌀", "FRIO", "HUMEDO", "NATURAL"],
+      ["Escárchez", "🐧", "FRIO", "SECO", "NATURAL"],
+      ["Don Frescón", "🐻‍❄️", "FRIO", "SECO", "LUMINOSO"],
+      ["Escalofíos", "🥶", "FRIO", "EQUILIBRADO", "OSCURIDAD"],
+      ["Frigopie", "🦭", "FRIO", "EQUILIBRADO", "NATURAL"],
+      ["Neverito", "🧊", "FRIO", "EQUILIBRADO", "LUMINOSO"],
+      ["Calamardo", "🦑", "FRIO", "HUMEDO", "OSCURIDAD"],
+      ["Sr. Babosón", "🐌", "FRIO", "HUMEDO", "NATURAL"],
       ["Coralina", "🪸", "FRIO", "HUMEDO", "LUMINOSO"],
-      ["Cenizo", "🪨", "TEMPLADO", "SECO", "OSCURIDAD"],
-      ["Musgoncio", "🌿", "TEMPLADO", "SECO", "NATURAL"],
-      ["Espore", "🍄", "TEMPLADO", "SECO", "LUMINOSO"],
-      ["Umbreol", "👻", "TEMPLADO", "EQUILIBRADO", "OSCURIDAD"],
-      ["Nebulossa", "🪐", "TEMPLADO", "EQUILIBRADO", "NATURAL"],
-      ["Lúmina", "✨", "TEMPLADO", "EQUILIBRADO", "LUMINOSO"],
+      ["Miss Tela", "🦔", "TEMPLADO", "SECO", "OSCURIDAD"],
+      ["Musgóncio", "🌿", "TEMPLADO", "SECO", "NATURAL"],
+      ["Ele Spore", "🍄", "TEMPLADO", "SECO", "LUMINOSO"],
+      ["Trasgu", "👹", "TEMPLADO", "EQUILIBRADO", "OSCURIDAD"],
+      ["Enepecé", "🍀", "TEMPLADO", "EQUILIBRADO", "NATURAL"],
+      ["Chispitas", "✨", "TEMPLADO", "EQUILIBRADO", "LUMINOSO"],
       ["Ojoh", "🧿", "TEMPLADO", "HUMEDO", "OSCURIDAD"],
       ["Croaquencio", "🐸", "TEMPLADO", "HUMEDO", "NATURAL"],
-      ["Lotusa", "🪷", "TEMPLADO", "HUMEDO", "LUMINOSO"],
-      ["Tempus", "⏳", "CALIDO", "SECO", "OSCURIDAD"],
+      ["Lotussa", "🪷", "TEMPLADO", "HUMEDO", "LUMINOSO"],
+      ["Churrasco", "🦂", "CALIDO", "SECO", "OSCURIDAD"],
       ["Secco", "🌵", "CALIDO", "SECO", "NATURAL"],
       ["Salaman Quessa", "🦎", "CALIDO", "SECO", "LUMINOSO"],
       ["Dracaris", "🐉", "CALIDO", "EQUILIBRADO", "OSCURIDAD"],
-      ["Volcanus", "🌋", "CALIDO", "EQUILIBRADO", "NATURAL"],
-      ["Solaris", "☀️", "CALIDO", "EQUILIBRADO", "LUMINOSO"],
+      ["Papaya Paya", "🥭", "CALIDO", "EQUILIBRADO", "NATURAL"],
+      ["Tostón", "🍞", "CALIDO", "EQUILIBRADO", "LUMINOSO"],
       ["Fangoria", "🪾", "CALIDO", "HUMEDO", "OSCURIDAD"],
-      ["Tritonidus", "🐬", "CALIDO", "HUMEDO", "NATURAL"],
-      ["Aurorea", "🌈", "CALIDO", "HUMEDO", "LUMINOSO"]
+      ["Guácala", "🥑", "CALIDO", "HUMEDO", "NATURAL"],
+      ["Piñón Colao", "🍍", "CALIDO", "HUMEDO", "LUMINOSO"]
     ].map((creature, index) => ({
       id: index + 1,
       name: creature[0],
