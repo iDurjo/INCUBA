@@ -167,7 +167,8 @@
       border-radius: 26px;
       border: 1px solid rgba(148, 213, 229, .18);
       background:
-        linear-gradient(135deg, rgba(21, 38, 56, .98), rgba(8, 12, 24, .98)),
+        linear-gradient(135deg, rgba(7, 14, 26, .96), rgba(8, 12, 24, .82)),
+        url("assets/specimen-02.jpg?v=2") right 52% / 58% auto no-repeat,
         repeating-linear-gradient(90deg, transparent 0 48px, rgba(255,255,255,.025) 49px 50px);
       color: var(--ink);
       box-shadow: 0 18px 70px rgba(0,0,0,.32);
@@ -204,8 +205,32 @@
       min-height: 205px;
     }
 
+    .egg-art::before {
+      position: absolute;
+      inset: 12px 8px 5px;
+      border: 1px solid rgba(156, 224, 238, .10);
+      border-radius: 50%;
+      background:
+        repeating-linear-gradient(0deg, transparent 0 7px, rgba(117,223,242,.035) 8px),
+        radial-gradient(circle, rgba(117,223,242,.10), transparent 61%);
+      content: "";
+      box-shadow: 0 0 42px rgba(117,223,242,.08);
+      transform: scale(.88);
+    }
+
+    .egg-art::after {
+      position: absolute;
+      width: 1px;
+      height: 210px;
+      background: linear-gradient(transparent, rgba(117,223,242,.20), transparent);
+      content: "";
+      box-shadow: 110px 0 rgba(117,223,242,.08), -110px 0 rgba(117,223,242,.08);
+    }
+
     .egg {
       display: grid;
+      position: relative;
+      z-index: 2;
       width: clamp(135px, 19vw, 184px);
       aspect-ratio: .79;
       place-items: center;
@@ -229,7 +254,7 @@
       50% { transform: rotate(7deg) translateY(-5px) scale(1.025); }
     }
 
-    .egg-caption { margin: 15px 0 0; color: #d2dfd3; font-size: 12px; }
+    .egg-caption { position: relative; z-index: 2; margin: 15px 0 0; color: #d2dfd3; font-size: 12px; }
 
     .state-row {
       display: flex;
@@ -280,6 +305,12 @@
     .section-heading h2 { font-size: 24px; }
     .section-heading p { margin: 5px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
     .discovery-card { display: grid; grid-template-columns: 125px 1fr; align-items: center; gap: 20px; padding: clamp(22px, 5vw, 38px); }
+    .discovery-card:not([hidden]) {
+      background:
+        linear-gradient(90deg, rgba(8, 13, 24, .92) 30%, rgba(8, 13, 24, .64)),
+        url("assets/specimen-04.jpg?v=2") right 46% / 48% auto no-repeat,
+        var(--card);
+    }
     .discovery-emoji { display: grid; width: 112px; height: 112px; place-items: center; border-radius: 28px; border: 1px solid var(--line); background: radial-gradient(circle, rgba(117,223,242,.16), rgba(157,136,255,.06)); box-shadow: 0 0 38px rgba(117,223,242,.09); font-size: 65px; }
     .discovery-card h2 { margin: 3px 0 8px; font-size: 31px; letter-spacing: -.05em; }
     .discovery-card p { margin: 7px 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
