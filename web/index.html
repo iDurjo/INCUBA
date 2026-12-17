@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070a12">
-  <title>Huevo — archivo experimental</title>
+  <title>Huevo — conoce tu laboratorio</title>
   <style>
     :root {
       color-scheme: dark;
@@ -287,6 +287,7 @@
     .metric-icon { display: grid; width: 33px; height: 33px; place-items: center; border-radius: 11px; border: 1px solid var(--line); background: rgba(117,223,242,.07); font-size: 17px; }
     .metric-value { margin: 14px 0 4px; font-size: 27px; font-weight: 800; letter-spacing: -.045em; }
     .metric-unit { color: var(--muted); font-size: 13px; font-weight: 600; }
+    .metric-question { min-height: 34px; margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.4; }
     .metric-level { margin: 8px 0 0; color: var(--cyan); font-size: 12px; font-weight: 750; }
 
     .below-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
@@ -391,12 +392,12 @@
         <div class="brand-mark" aria-hidden="true">🥚</div>
         <div>
           <h1>HUEVO // LAB</h1>
-          <p>Sujeto experimental 001</p>
+          <p>Guía digital: conoce tu laboratorio</p>
         </div>
       </div>
       <div class="connection">
         <span id="connectionState" class="connection-state">Sin conectar</span>
-        <button id="connectButton" class="button small" type="button">Conectar ESP32</button>
+        <button id="connectButton" class="button small" type="button">Conectar incubador</button>
       </div>
     </header>
 
@@ -411,18 +412,18 @@
       <section id="panel-incubacion" class="panel" aria-labelledby="incubacion-title">
         <div class="hero">
           <div class="hero-copy">
-            <p class="eyebrow">Unidad de incubación ambiental / 001</p>
-            <h2 id="incubacion-title">Nace una criatura. La prueba continúa.</h2>
-            <p class="hero-description">El espécimen registra temperatura, humedad y luz. Al finalizar el ciclo, sus tres condiciones dominantes determinarán la especie revelada.</p>
+            <p class="eyebrow">¡Vamos a investigar!</p>
+            <h2 id="incubacion-title">¿Qué está pasando dentro del huevo?</h2>
+            <p class="hero-description">Tu huevo tiene tres sensores que observan el ambiente. ¡Cada uno registra algo diferente! Los cambios no se notan al instante: el huevo observa las condiciones durante todo el experimento. Al terminar, lo que más se haya repetido ayudará a elegir qué criatura nace.</p>
             <div class="button-row">
-              <button id="startButton" class="button" type="button" disabled>▶&nbsp; Iniciar incubación</button>
-              <button id="stopButton" class="button danger" type="button" disabled>■&nbsp; Stop y reiniciar</button>
+              <button id="startButton" class="button" type="button" disabled>▶&nbsp; ¡Empezar experimento!</button>
+              <button id="stopButton" class="button danger" type="button" disabled>■&nbsp; Parar y empezar de nuevo</button>
             </div>
-            <p id="incubationNotice" class="notice" role="status">Conecta con Huevo_ESP32 para consultar el incubador.</p>
+            <p id="incubationNotice" class="notice" role="status">Conecta el incubador para ver qué está pasando.</p>
           </div>
           <div class="egg-art">
             <div id="egg" class="egg" aria-hidden="true">🥚</div>
-            <span id="eggCaption" class="egg-caption">El huevo espera el inicio</span>
+            <span id="eggCaption" class="egg-caption">¡Tu huevo está listo!</span>
           </div>
         </div>
 
@@ -433,6 +434,7 @@
               <span class="metric-icon" aria-hidden="true">🌡️</span>
             </div>
             <div class="metric-value"><span id="temperatureValue">—</span> <span class="metric-unit">°C</span></div>
+            <p class="metric-question">¿Hace frío, está templado o hace calor?</p>
             <p id="temperatureLevel" class="metric-level">Esperando lectura</p>
           </article>
           <article class="card metric">
@@ -441,6 +443,7 @@
               <span class="metric-icon" aria-hidden="true">💧</span>
             </div>
             <div class="metric-value"><span id="humidityValue">—</span> <span class="metric-unit">%</span></div>
+            <p class="metric-question">¿Está seco, equilibrado o húmedo?</p>
             <p id="humidityLevel" class="metric-level">Esperando lectura</p>
           </article>
           <article class="card metric">
@@ -449,6 +452,7 @@
               <span class="metric-icon" aria-hidden="true">☀️</span>
             </div>
             <div class="metric-value"><span id="lightValue">—</span> <span class="metric-unit">Ω</span></div>
+            <p class="metric-question">¿Está oscuro, hay luz natural o mucha luz?</p>
             <p id="lightLevel" class="metric-level">Esperando lectura</p>
           </article>
         </div>
@@ -457,30 +461,31 @@
           <article class="card subcard">
             <div class="card-heading">
               <div>
-                <h3>Lo que va acumulando</h3>
-                <p id="sampleCount">0 lecturas válidas</p>
+                <h3>¡Experimenta sin miedo!</h3>
+                <p>Los cambios tardan un poquito en notarse.</p>
+                <p id="sampleCount">0 observaciones</p>
               </div>
               <span class="metric-icon" aria-hidden="true">🧭</span>
             </div>
             <div class="dominant-list">
-              <div class="dominant-row"><span>Temperatura dominante</span><strong id="dominantTemperature">—</strong></div>
-              <div class="dominant-row"><span>Humedad dominante</span><strong id="dominantHumidity">—</strong></div>
-              <div class="dominant-row"><span>Luz dominante</span><strong id="dominantLight">—</strong></div>
+              <div class="dominant-row"><span>Temperatura que más se repite</span><strong id="dominantTemperature">—</strong></div>
+              <div class="dominant-row"><span>Humedad que más se repite</span><strong id="dominantHumidity">—</strong></div>
+              <div class="dominant-row"><span>Luz que más se repite</span><strong id="dominantLight">—</strong></div>
             </div>
           </article>
           <article class="card subcard">
             <div class="card-heading">
               <div>
-                <h3>Tiempo de incubación</h3>
-                <p id="durationLabel">Duración configurada en el firmware</p>
+                <h3>¿Cuánto falta para conocerla?</h3>
+                <p id="durationLabel">¡La cuenta atrás ya está lista!</p>
               </div>
               <span class="metric-icon" aria-hidden="true">⏳</span>
             </div>
             <div id="countdown" class="countdown">—</div>
-            <div class="progress-track" role="progressbar" aria-label="Progreso de incubación" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-track" role="progressbar" aria-label="Progreso del experimento" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
               <div id="progressFill" class="progress-fill"></div>
             </div>
-            <div class="progress-label"><span>Inicio</span><span id="progressPercent">0 %</span><span>Eclosión</span></div>
+            <div class="progress-label"><span>¡Empezamos!</span><span id="progressPercent">0 %</span><span>¡A nacer!</span></div>
           </article>
         </div>
       </section>
@@ -488,23 +493,23 @@
       <section id="panel-descubrimiento" class="panel" aria-labelledby="discoveryHeading" hidden>
         <div class="section-heading">
           <div>
-            <h2 id="discoveryHeading">Descubrimiento</h2>
-            <p>Al eclosionar, la combinación de los tres ambientes revela una criatura.</p>
+            <h2 id="discoveryHeading">¡Mira quién ha nacido!</h2>
+            <p>La temperatura, la humedad y la luz se han unido para ayudar a elegir a tu criatura.</p>
           </div>
         </div>
         <div id="discoveryResult" class="card discovery-card" hidden></div>
         <div id="discoveryEmpty" class="card empty-state">
           <div class="empty-emoji" aria-hidden="true">🥚</div>
-          <h3>Aún no ha eclosionado</h3>
-          <p>La criatura aparecerá aquí cuando termine la incubación.</p>
+          <h3>¡El huevo sigue calentando motores!</h3>
+          <p>Cuando termine el experimento, conocerás a la criatura que ha nacido.</p>
         </div>
       </section>
 
       <section id="panel-coleccion" class="panel" aria-labelledby="collectionHeading" hidden>
         <div class="section-heading">
           <div>
-            <h2 id="collectionHeading">Colección</h2>
-            <p>Libera una criatura para retirarla de tu colección; su nacimiento seguirá en el registro.</p>
+            <h2 id="collectionHeading">Tu colección de criaturas</h2>
+            <p>Hay 27 criaturas diferentes esperándote. ¡Cada experimento puede acercarte a una nueva!</p>
           </div>
           <div class="collection-summary"><strong id="collectionCount">0</strong><span>/ 27 descubiertas</span></div>
         </div>
@@ -514,15 +519,15 @@
       <section id="panel-registro" class="panel" aria-labelledby="logHeading" hidden>
         <div class="section-heading">
           <div>
-            <h2 id="logHeading">Registro de nacimientos</h2>
-            <p>Cada entrada conserva el ambiente dominante y las lecturas medias de la incubación.</p>
+            <h2 id="logHeading">Diario de experimentos</h2>
+            <p>Aquí puedes recordar quién nació y qué ambiente le ayudó a salir del huevo.</p>
           </div>
         </div>
         <div id="logList" class="log-list"></div>
       </section>
     </main>
 
-    <p class="footnote">La web necesita servirse por HTTPS y un navegador compatible con Web Bluetooth (por ejemplo, Chrome en Android). La incubación continúa en la ESP32 aunque el móvil se desconecte. Colección e historial se guardan en este navegador; no se sincronizan con otros dispositivos.</p>
+    <p class="footnote">Para conectar el incubador, abre esta página con Chrome en Android. Aunque el móvil se desconecte, el experimento seguirá en marcha. Tu colección y tu diario se guardan en este navegador.</p>
   </div>
 
   <script>
@@ -645,7 +650,7 @@
           )
         };
       } catch (error) {
-        setNotice("No se pudo leer el historial local: " + error.message, true);
+        setNotice("No se pudo abrir tu diario: " + error.message, true);
         return { discovered: [], logs: [] };
       }
     }
@@ -655,7 +660,7 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
         return true;
       } catch (error) {
-        setNotice("No se pudo guardar la colección en este navegador: " + error.message, true);
+        setNotice("No se pudo guardar tu colección: " + error.message, true);
         return false;
       }
     }
@@ -680,9 +685,9 @@
     }
 
     function setConnectionState(connected) {
-      elements.connection.textContent = connected ? "ESP32 conectada" : "Sin conectar";
+      elements.connection.textContent = connected ? "¡Conectado!" : "Sin conectar";
       elements.connection.classList.toggle("connected", connected);
-      elements.connect.textContent = connected ? "Desconectar" : "Conectar ESP32";
+      elements.connect.textContent = connected ? "Desconectar" : "Conectar incubador";
       elements.start.disabled = !connected || active;
       elements.stop.disabled = !connected || !active;
     }
@@ -694,30 +699,30 @@
       elements.egg.textContent = state === "ECLOSIONADO" ? "🐣" : "🥚";
 
       if (state === "ACTIVO") {
-        elements.eggCaption.textContent = "El huevo está incubándose";
-        setNotice("Incubación en curso. Puedes desconectar el móvil; la ESP32 seguirá contando.");
+        elements.eggCaption.textContent = "¡El experimento está en marcha!";
+        setNotice("¡Muy bien! El experimento sigue aunque desconectes el móvil.");
       } else if (state === "ECLOSIONADO") {
-        elements.eggCaption.textContent = "¡Ha nacido una criatura!";
-        setNotice("La incubación ha terminado.");
+        elements.eggCaption.textContent = "¡Tenemos una criatura nueva!";
+        setNotice("¡El huevo se ha abierto! Ve a Descubrimiento para conocerla.");
         remainingSeconds = 0;
         renderCountdown();
       } else if (state === "ERROR") {
-        elements.eggCaption.textContent = "No se pudo determinar el ambiente";
+        elements.eggCaption.textContent = "¡Vaya! Hay que intentarlo otra vez.";
         active = false;
-        setNotice("La ESP32 no registró ninguna lectura válida. Inicia un nuevo ciclo para intentarlo otra vez.", true);
+        setNotice("El sensor no pudo tomar medidas esta vez. Comprueba el incubador y prueba otra vez.", true);
       } else if (state === "RECLAMADO") {
-        elements.eggCaption.textContent = "Criatura asignada a otro dispositivo";
+        elements.eggCaption.textContent = "Este huevo ya tiene dueño";
         active = false;
         remainingSeconds = 0;
         renderCountdown();
-        setNotice("Esta eclosión ya está asignada al dispositivo que inició la incubación.");
+        setNotice("Este huevo pertenece al dispositivo que empezó el experimento.");
       } else {
-        elements.eggCaption.textContent = "El huevo espera el inicio";
+        elements.eggCaption.textContent = "¡Tu huevo está listo!";
         active = false;
         remainingSeconds = null;
         durationSeconds = null;
         renderCountdown();
-        setNotice("Incubación detenida. El acumulado del ciclo se ha reiniciado.");
+        setNotice("El experimento se ha parado y está listo para empezar de nuevo.");
       }
 
       setConnectionState(Boolean(device && device.gatt && device.gatt.connected));
@@ -748,13 +753,13 @@
     }
 
     function showLevel(element, code) {
-      element.textContent = levelNames[code] || code || "Esperando lectura";
+      element.textContent = levelNames[code] || code || "Esperando al sensor…";
     }
 
     function displayHatch(creatureId, data) {
       const creature = creatures[creatureId - 1];
       if (!creature) {
-        setNotice(`La ESP32 envió una combinación desconocida: ${creatureId}.`, true);
+        setNotice(`No reconocemos esta combinación (${creatureId}).`, true);
         return;
       }
 
@@ -799,7 +804,7 @@
             latestHatchData = {};
             lastHatch = null;
             renderDiscovery();
-            elements.samples.textContent = "0 lecturas válidas";
+            elements.samples.textContent = "0 observaciones";
             elements.dominantTemperature.textContent = "—";
             elements.dominantHumidity.textContent = "—";
             elements.dominantLight.textContent = "—";
@@ -811,7 +816,7 @@
           break;
         case "DURATION":
           durationSeconds = numeric;
-          elements.duration.textContent = `Duración: ${formatDuration(durationSeconds)}`;
+          elements.duration.textContent = `El experimento dura ${formatDuration(durationSeconds)}`;
           renderCountdown();
           break;
         case "REMAIN":
@@ -852,7 +857,7 @@
           break;
         case "MUESTRAS":
           latestHatchData.samples = value;
-          elements.samples.textContent = `${value} lecturas válidas`;
+          elements.samples.textContent = `${value} observaciones`;
           break;
         case "MEDIA_T":
           latestHatchData.averageTemperature = value;
@@ -884,7 +889,7 @@
           break;
         case "ERROR":
           startPending = false;
-          setNotice(value === "DHT11" ? "No se pudo leer el sensor DHT11; esa muestra no se acumuló." : `Error de incubación: ${value}.`, true);
+          setNotice(value === "DHT11" ? "El sensor de temperatura y humedad no pudo tomar una medida. Prueba otra vez." : `Ha ocurrido un problema (${value}). Comprueba la conexión e inténtalo de nuevo.`, true);
           break;
         default:
           break;
@@ -906,7 +911,7 @@
 
     async function connectDevice() {
       if (!navigator.bluetooth) {
-        setNotice("Este navegador no ofrece Web Bluetooth. Abre esta página en Chrome para Android mediante HTTPS.", true);
+        setNotice("Este navegador no puede conectarse al incubador. Abre la página con Chrome en Android.", true);
         return;
       }
 
@@ -927,11 +932,11 @@
         await txCharacteristic.startNotifications();
 
         setConnectionState(true);
-        setNotice("Conectada. Consultando el estado actual del incubador.");
+        setNotice("¡Ya estamos conectados! Mirando cómo va el experimento…");
         await sendCommand("ESTADO");
       } catch (error) {
         setConnectionState(false);
-        setNotice("No se pudo conectar con la ESP32: " + error.message, true);
+        setNotice("No se pudo conectar al incubador: " + error.message, true);
       }
     }
 
@@ -939,7 +944,7 @@
       txCharacteristic = null;
       rxCharacteristic = null;
       setConnectionState(false);
-      setNotice("Móvil desconectado. La ESP32 continúa la incubación y conserva sus acumulados.");
+      setNotice("El móvil se ha desconectado, pero el experimento sigue en marcha.");
     }
 
     async function runCommand(command) {
@@ -947,14 +952,14 @@
       try {
         await sendCommand(command);
         if (command === "INICIA") {
-          setNotice("Orden de inicio enviada.");
+          setNotice("¡Preparados, listos… ya!");
         } else if (command === "STOP") {
           latestHatchData = {};
-          setNotice("Orden de STOP enviada; el ciclo y sus acumulados se reiniciarán.");
+          setNotice("¡Experimento parado! El huevo está listo para empezar de nuevo.");
         }
       } catch (error) {
         if (command === "INICIA") startPending = false;
-        setNotice("No se pudo enviar el comando: " + error.message, true);
+        setNotice("No se pudo enviar la orden: " + error.message, true);
       }
     }
 
@@ -978,7 +983,7 @@
       const details = document.createElement("div");
       const eyebrow = document.createElement("p");
       eyebrow.className = "eyebrow";
-      eyebrow.textContent = `Combinación ${creature.id} de 27`;
+      eyebrow.textContent = `¡Has descubierto la criatura ${creature.id} de 27!`;
       const title = document.createElement("h2");
       title.textContent = creature.name;
       const levels = document.createElement("p");
@@ -986,7 +991,7 @@
       const date = document.createElement("p");
       date.className = "discovery-date";
       const log = store.logs.find(entry => entry.creatureId === creature.id);
-      date.textContent = log ? `Registrada el ${new Date(log.recordedAt).toLocaleString("es-ES")}` : "¡Una nueva criatura descubierta!";
+      date.textContent = log ? `La conociste el ${new Date(log.recordedAt).toLocaleString("es-ES")}` : "¡Una nueva criatura descubierta!";
       details.append(eyebrow, title, levels, date);
       elements.discoveryResult.append(emoji, details);
     }
@@ -1006,14 +1011,14 @@
         emoji.textContent = discovered ? creature.emoji : "❔";
         emoji.setAttribute("aria-hidden", "true");
         const name = document.createElement("h3");
-        name.textContent = discovered ? creature.name : `Criatura ${String(creature.id).padStart(2, "0")}`;
+        name.textContent = discovered ? creature.name : "Criatura misteriosa";
         title.append(emoji, name);
 
         const conditions = document.createElement("p");
         conditions.textContent = `${levelNames[creature.temperature]} · ${levelNames[creature.humidity]} · ${levelNames[creature.light]}`;
         const status = document.createElement("p");
         status.className = "creature-status";
-        status.textContent = discovered ? "Descubierta" : "Aún por descubrir";
+        status.textContent = discovered ? "¡Ya es tu amiga!" : "¡Por descubrir!";
         card.append(title, conditions, status);
         if (discovered) {
           const actions = document.createElement("div");
@@ -1021,8 +1026,8 @@
           const release = document.createElement("button");
           release.className = "button secondary small";
           release.type = "button";
-          release.textContent = "Liberar";
-          release.setAttribute("aria-label", `Liberar ${creature.name}`);
+          release.textContent = "Despedir";
+          release.setAttribute("aria-label", `Despedir a ${creature.name}`);
           release.addEventListener("click", () => releaseCreature(creature.id));
           actions.append(release);
           card.append(actions);
@@ -1034,7 +1039,7 @@
     function releaseCreature(creatureId) {
       const creature = creatures[creatureId - 1];
       if (!creature || !store.discovered.includes(creatureId)) return;
-      if (!window.confirm(`¿Liberar a ${creature.name} y retirarla de tu colección? El registro del nacimiento se conservará.`)) return;
+      if (!window.confirm(`¿Quieres despedir a ${creature.name}? Su aventura seguirá guardada en el diario.`)) return;
 
       const previous = store.discovered;
       store.discovered = store.discovered.filter(id => id !== creatureId);
@@ -1044,7 +1049,7 @@
       }
 
       renderCollection();
-      setNotice(`${creature.name} ha sido liberada. Su nacimiento se conserva en el registro.`);
+      setNotice(`¡Hasta pronto, ${creature.name}! Su aventura sigue en el diario.`);
     }
 
     function renderLogs() {
@@ -1052,7 +1057,7 @@
       if (store.logs.length === 0) {
         const empty = document.createElement("div");
         empty.className = "card empty-state";
-        empty.innerHTML = '<div class="empty-emoji" aria-hidden="true">📖</div><h3>El registro está vacío</h3><p>Los datos de cada nacimiento aparecerán aquí.</p>';
+        empty.innerHTML = '<div class="empty-emoji" aria-hidden="true">📖</div><h3>¡Tu diario está esperando aventuras!</h3><p>Cuando nazca una criatura, guardaremos aquí su historia.</p>';
         elements.logList.append(empty);
         return;
       }
@@ -1073,21 +1078,21 @@
         const title = document.createElement("h3");
         title.textContent = creature.name;
         const date = document.createElement("p");
-        date.textContent = `Registrada el ${new Date(entry.recordedAt).toLocaleString("es-ES")}`;
+        date.textContent = `¡La conociste el ${new Date(entry.recordedAt).toLocaleString("es-ES")}!`;
         titleWrap.append(title, date);
         heading.append(emoji, titleWrap);
 
         const tags = document.createElement("div");
         tags.className = "log-data";
         const tagValues = [
-          `Temperatura dominante: ${levelNames[entry.temperatureLevel] || "—"}`,
-          `Humedad dominante: ${levelNames[entry.humidityLevel] || "—"}`,
-          `Luz dominante: ${levelNames[entry.lightLevel] || "—"}`
+          `Temperatura más común: ${levelNames[entry.temperatureLevel] || "—"}`,
+          `Humedad más común: ${levelNames[entry.humidityLevel] || "—"}`,
+          `Luz más común: ${levelNames[entry.lightLevel] || "—"}`
         ];
-        if (entry.averageTemperature) tagValues.push(`Temperatura media: ${entry.averageTemperature} °C`);
-        if (entry.averageHumidity) tagValues.push(`Humedad media: ${entry.averageHumidity} %`);
-        if (entry.averageLight) tagValues.push(`Resistencia LDR media: ${entry.averageLight} Ω`);
-        if (entry.samples) tagValues.push(`${entry.samples} lecturas`);
+        if (entry.averageTemperature) tagValues.push(`Temperatura habitual: ${entry.averageTemperature} °C`);
+        if (entry.averageHumidity) tagValues.push(`Humedad habitual: ${entry.averageHumidity} %`);
+        if (entry.averageLight) tagValues.push(`Medida de luz: ${entry.averageLight} Ω`);
+        if (entry.samples) tagValues.push(`${entry.samples} observaciones`);
 
         for (const value of tagValues) {
           const tag = document.createElement("span");
@@ -1134,7 +1139,7 @@
         remainingSeconds--;
         renderCountdown();
         if (remainingSeconds === 0) {
-          setNotice("Tiempo cumplido; esperando la confirmación de eclosión de la ESP32.");
+          setNotice("¡Se acabó la espera! Vamos a conocer a la criatura…");
         }
       }
     }, 1000);
